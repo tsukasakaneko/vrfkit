@@ -68,3 +68,16 @@ pub use vrf_schema::{CheckpointTables, SchemaError, SchemaLimits};
 pub fn run_cli(args: &[String]) -> Result<u8, ReplayError> {
     cli::run(args)
 }
+
+/// Exports one replay to Parquet, the same as
+/// `vrfkit export <vrf_path> --out <out_dir> [--checkpoints]`.
+///
+/// Writes the same files as the CLI into `out_dir` (the main tables,
+/// `manifest.json`, and the checkpoint tables when `with_checkpoints` is set).
+/// The replay is only read. Progress and the run summary go to stderr, as in
+/// the CLI. For a program that runs the export in a worker process of its own
+/// and only needs the files, without parsing CLI arguments.
+#[cfg(feature = "export")]
+pub fn export(vrf_path: &str, out_dir: &str, with_checkpoints: bool) -> Result<(), ReplayError> {
+    driver::run(vrf_path, out_dir, with_checkpoints)
+}
